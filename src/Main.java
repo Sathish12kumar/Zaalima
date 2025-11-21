@@ -20,9 +20,10 @@ public class Main {
 
         switch (option){
             case 1:
-                getuser();
+                addStudent();
                 break;
             case 2:
+                getuser();
                 break;
             case 3:
                 break;
@@ -52,5 +53,27 @@ public class Main {
             System.out.print("Branch: "+set.getString(6));
             System.out.println("\n ----- ----- \n");
         }
+    }
+
+    public static void addStudent() throws SQLException {
+        Scanner scanner=new Scanner(System.in);
+        System.out.println("Enter Student ID: ");
+        String ids=scanner.nextLine();
+        System.out.println("Enter student name: ");
+        String name=scanner.nextLine();
+        System.out.println("Enter student age: ");
+        int age=scanner.nextInt();
+        System.out.println("Enter student grade: ");
+        scanner.nextLine();
+        String grade=scanner.nextLine();
+        System.out.println("Enter student degree: ");
+        String degree=scanner.nextLine();
+        System.out.println("Enter student branch: ");
+        String branch=scanner.nextLine();
+
+        Student student=new Student();
+        student.addusers(ids,name,age,grade.toUpperCase(),degree.toUpperCase(),branch);
+
+        System.out.println("code executed");
     }
 }
