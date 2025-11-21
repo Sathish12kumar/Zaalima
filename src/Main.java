@@ -29,6 +29,7 @@ public class Main {
                 searchuser();
                 break;
             case 4:
+                deleteuser();
                 break;
             case 5:
                 System.out.println("Program executed!");
@@ -125,5 +126,19 @@ public class Main {
             System.out.println("There is no student");
         }
 
+    }
+
+    public static void  deleteuser() throws SQLException {
+        Scanner scanner=new Scanner(System.in);
+        String id=scanner.nextLine();
+        String query="delete from users where id='"+id+"'";
+        Connection connection=DriverManager.getConnection(url,username,password);
+        Statement statement=connection.createStatement();
+        int result=statement.executeUpdate(query);
+
+        if (result>0)
+            System.out.println("Deleted successfully!");
+        else
+            System.out.println("Try again");
     }
 }
