@@ -1,7 +1,12 @@
+import java.sql.*;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
+    private static final String url="jdbc:mysql://localhost:3306/student";
+    private static final String username="root";
+    private static final String password="Sathish@123";
+
+    public static void main(String[] args) throws SQLException {
         System.out.println("Welcome to Student management system");
         System.out.println("1. Add student");
         System.out.println("2. View all student");
@@ -15,6 +20,7 @@ public class Main {
 
         switch (option){
             case 1:
+                getuser();
                 break;
             case 2:
                 break;
@@ -28,6 +34,20 @@ public class Main {
             default:
                 System.out.println("Enter your choice properly");
                 break;
+        }
+    }
+
+    public static void getuser() throws SQLException {
+        String query="select * from datas";
+        Connection connection= DriverManager.getConnection(url,username,password);
+        Statement statement=connection.createStatement();
+        ResultSet set=statement.executeQuery(query);
+
+        while (set.next()){
+            System.out.println("userId \t:"+set.getString(1));
+            System.out.println("Name \t:"+set.getString(2));
+            System.out.println("Age \t:"+set.getInt(3));
+            System.out.println("Grade \t:"+set.getString(4));
         }
     }
 }
