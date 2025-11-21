@@ -38,16 +38,19 @@ public class Main {
     }
 
     public static void getuser() throws SQLException {
-        String query="select * from datas";
+        String query="select * from users";
         Connection connection= DriverManager.getConnection(url,username,password);
         Statement statement=connection.createStatement();
         ResultSet set=statement.executeQuery(query);
 
         while (set.next()){
-            System.out.println("userId \t:"+set.getString(1));
-            System.out.println("Name \t:"+set.getString(2));
-            System.out.println("Age \t:"+set.getInt(3));
-            System.out.println("Grade \t:"+set.getString(4));
+            System.out.print("userId: "+set.getString(1)+", ");
+            System.out.print("Name: "+set.getString(2)+", ");
+            System.out.print("Age: "+set.getInt(3)+", ");
+            System.out.print("Grade: "+set.getString(4)+", ");
+            System.out.print("Degree: "+set.getString(5)+", ");
+            System.out.print("Branch: "+set.getString(6));
+            System.out.println("\n ----- ----- \n");
         }
     }
 }
