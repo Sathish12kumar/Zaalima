@@ -59,7 +59,7 @@ public class Main {
 
     public static void addStudent() throws SQLException {
         Scanner scanner=new Scanner(System.in);
-        System.out.println("Enter Student ID: ");
+        System.out.println("Enter Student ID(S0XX): ");
         String ids=scanner.nextLine();
         System.out.println("Enter student name: ");
         String name=scanner.nextLine();
